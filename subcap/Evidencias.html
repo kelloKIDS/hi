@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>HELLO KIDS!!</title>
+  <link rel="stylesheet" href="evi.css"/>
+  <link rel="icon" href="img/portada.png">
+</head>
+<body>
+  <div class="translate">
+    <a href="#" id="idioma" class="idioma">
+      <img src="banderas/latino.svg" alt="Icono idioma">
+      <img src="banderas/boton flecha.svg" alt="Icono boton">
+    </a>
+    <ul id="idiomas" class="idiomas">
+      <li class="opcion">
+        <a href="#"><img src="banderas/latino.svg" alt="Icono Bandera"><span>latino</span></a>
+      </li>
+      <li class="opcion">
+        <a href="#"><img src="banderas/usa.svg" alt="Icono Bandera"><span>usa</span></a>
+      </li>
+    </ul>
+  </div>
+
+  <header>
+    <h1 id="titulo-info"></h1>
+    <h6 id="minip"></h6>
+  </header>
+
+  <img src="./img/portada.png" class="portada">
+
+  <nav>
+    <ul class="menu">
+        <li><a href="../index.html" id="inicio-qn">PAGINA DE INICIO</a></li>
+        <li><a href="../subcap/Evidencias.html" id="menu_evidencias">EVIDENCIAS</a></li>
+      <li><a href="../subcap/quienes.html" id="menu_quienes">QUIENES SOMOS</a></li>
+      <li>
+        <a href="#" id="menu_actividades">ACTIVIDADES</a>
+        <ul class="submenu">
+          <li><a href="../subcap/cronograma.html" id="menu_actividades_cronograma">Cronograma</a></li>
+          <li><a href="../subcap/logo.html" id="act-logo-qn">Logo</a></li>
+        </ul>
+      </li>
+      <li><a href="../subcap/conta.html" id="menu_contacto">CONTACTO</a></li>
+    </ul>
+  </nav>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hammer.js/2.0.8/hammer.min.js"></script>
+
+  <div class="slider-container">
+    <span class="arrow-left"></span>
+    <span class="arrow-right"></span>
+    <div class="slider" id="slider">
+      <div class="slide prev-2">
+        <img src="../subcap/img/evidencia1.jpg" alt="Evidencia 1">
+      </div>
+      <div class="slide prev-1">
+        <img src="../subcap/img/evi2.1.jpg" alt="Evidencia 2">  
+      </div>
+      <div class="slide active">
+        <video src="../subcap/videos/vid1.mp4" autoplay loop muted controls></video>
+      </div>
+      <div class="slide next-1">
+        <img src="../subcap/img/evi3.jpg" alt="Evidencia 4">          
+      </div>
+      <div class="slide next-2">
+        <video src="../subcap/videos/vid2.mp4" autoplay loop muted controls></video>
+      </div>
+      <div class="slide">
+        <video src="../subcap/videos/vid3.mp4" autoplay loop muted controls></video>
+      </div>
+      <div class="slide">
+        <video src="../subcap/videos/vid4.mp4" autoplay loop muted controls></video>
+      </div>
+      <div class="slide">
+        <img src="../subcap/img/evi4.jpg" alt="Evidencia 8">
+      </div>
+    </div>
+    <div class="dots">
+      <span></span>
+      <span></span>
+      <span class="active"></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+  <br><br><br><br><br><br>
+
+  <footer>
+    <p>Author: Sharon Prieto, Angie Perlaza</p>
+    <p><a href="mailto:nikollprieto5@gmail.com">nikollprieto5@gmail.com</a></p>
+    <p><a href="mailto:perlazaangiemarcela@gmail.com">perlazaangiemarcela@gmail.com</a></p>
+    <p><a href="./subcap/locumento.html">Document</a></p>
+    <h2 id="footer-copy">&copy; Sharon Prieto <br> Angie Perlaza | 2025</h2>
+  </footer>
+
+  <script>
+    var Slider = (function() {
+      var slides = $('.slide');
+      var totalSlides = slides.length;
+      var currentIndex = 2; // Índice del slide activo inicial (tercero)
+      var autoSlideInterval;
+
+      var initSlider = function() {
+        var dir = $("html").attr("dir");
+        var swipeHandler = new Hammer(document.getElementById("slider"));
+        
+        swipeHandler.on('swipeleft', function() {
+          if (dir == "rtl") goToPrev();
+          else goToNext();
+        });
+
+        swipeHandler.on('swiperight', function() {
+          if (dir == "rtl") goToNext();
+          else goToPrev();
+        });
+
+        $(".arrow-right").click(goToNext);
+        $(".arrow-left").click(goToPrev);
+
+        $(".dots span").click(function() {
+          var index = $(this).index();
+          goToSlide(index);
+        });
+
+        // Auto-avance cada 4 segundos
+        startAutoSlide();
+      };
+
+      var goToNext = function() {
+        var nextIndex = (currentIndex + 1) % totalSlides;
+        goToSlide(nextIndex);
+      };
+
+      var goToPrev = function() {
+        var prevIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+        goToSlide(prevIndex);
+      };
+
+      var goToSlide = function(index) {
+        if (index === currentIndex) return;
+
+        currentIndex = index;
+        updateSlides();
+        restartAutoSlide();
+      };
+
+      var updateSlides = function() {
+        slides.removeClass("prev-2 prev-1 active next-1 next-2");
+        $(".dots span").removeClass("active");
+
+        var prev2 = (currentIndex - 2 + totalSlides) % totalSlides;
+        var prev1 = (currentIndex - 1 + totalSlides) % totalSlides;
+        var next1 = (currentIndex + 1) % totalSlides;
+        var next2 = (currentIndex + 2) % totalSlides;
+
+        $(slides[prev2]).addClass("prev-2");
+        $(slides[prev1]).addClass("prev-1");
+        $(slides[currentIndex]).addClass("active");
+        $(slides[next1]).addClass("next-1");
+        $(slides[next2]).addClass("next-2");
+
+        $($(".dots span")[currentIndex]).addClass("active");
+      };
+
+      var startAutoSlide = function() {
+        autoSlideInterval = setInterval(goToNext, 4000); // Cambia cada 4 segundos
+      };
+
+      var restartAutoSlide = function() {
+        clearInterval(autoSlideInterval);
+        startAutoSlide();
+      };
+
+      return {
+        init: function() {
+          initSlider();
+        }
+      };
+    })();
+
+    $(function() {
+      Slider.init();
+    });
+
+
+    const idiomaActual = document.getElementById('idioma');
+    const ListaIdioma = document.getElementById('idiomas');
+    const idiomas = document.getElementsByClassName('opcion');
+
+    if (idiomaActual && ListaIdioma) {
+      idiomaActual.addEventListener('click', (e) => {
+        e.preventDefault();
+        ListaIdioma.classList.toggle('toggle');
+      });
+    }
+
+    Array.from(idiomas || []).forEach((opcion) => {
+      opcion.addEventListener('click', (e) => {
+        e.preventDefault();
+        const span = opcion.querySelector('span');
+        const idioma = span ? span.textContent.trim().toLowerCase() : 'latino';
+        establecerIdioma(idioma);
+        if (ListaIdioma) ListaIdioma.classList.remove('toggle');
+      });
+    });
+
+    function establecerIdioma(idioma) {
+      if (idiomaActual) {
+        const img = idiomaActual.querySelector('img');
+        if (img) img.src = `banderas/${idioma}.svg`;
+      }
+      const titulo = document.getElementById('titulo-info');
+      const minip = document.getElementById('minip');
+      const inicio = document.getElementById('inicio-qn');
+      const menu_quienes = document.getElementById('menu_quienes');
+      const menu_actividades = document.getElementById('menu_actividades');
+      const menu_actividades_cronograma = document.getElementById('menu_actividades_cronograma');
+      const menu_contacto = document.getElementById('menu_contacto');
+      const footer = document.getElementById('footer-copy');
+
+      if (idioma === 'usa') {
+        if (titulo) titulo.textContent = 'HELLO KIDS!!';
+        if (minip) minip.textContent = 'Welcome to our gallery of evidences';
+        if (inicio) inicio.textContent = 'HOME PAGE';
+        if (menu_quienes) menu_quienes.textContent = 'ABOUT US';
+        if (menu_actividades) menu_actividades.textContent = 'ACTIVITIES';
+        if (menu_actividades_cronograma) menu_actividades_cronograma.textContent = 'Schedule';
+        if (menu_contacto) menu_contacto.textContent = 'CONTACT';
+        if (footer) footer.innerHTML = '&copy; Sharon Prieto - Angie Perlaza | 2025';
+      } else {
+        if (titulo) titulo.textContent = 'Hello Kids!!';
+        if (minip) minip.textContent = 'Galería de evidencias';
+        if (inicio) inicio.textContent = 'PÁGINA DE INICIO';
+        if (menu_quienes) menu_quienes.textContent = 'QUIENES SOMOS';
+        if (menu_actividades) menu_actividades.textContent = 'ACTIVIDADES';
+        if (menu_actividades_cronograma) menu_actividades_cronograma.textContent = 'Cronograma';
+        if (menu_contacto) menu_contacto.textContent = 'CONTACTO';
+        if (footer) footer.innerHTML = '&copy; Sharon Prieto - Angie Perlaza | 2025';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const lang = navigator.language || navigator.userLanguage || '';
+      const prefer = lang.toLowerCase().startsWith('en') ? 'usa' : 'latino';
+      establecerIdioma(prefer);
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) document.title = 'Vuelve!';
+      else document.title = 'I love you :3';
+    });
+  </script>
+</body>
+</html>
